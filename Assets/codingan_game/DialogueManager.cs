@@ -31,6 +31,7 @@ public class DialogueManager : MonoBehaviour, IPointerClickHandler
     string pendingInspect;   // dari #inspect
     string pendingOpenDoc;   // dari #open
     bool pendingComplete;    // dari #complete
+    string pendingRpg;       // dari #rpg: NamaScene
 
     // ===== KHUSUS TESTING (cuma jalan di Unity Editor, tidak ikut ke build) =====
     [Header("Testing (Editor only)")]
@@ -63,6 +64,9 @@ public class DialogueManager : MonoBehaviour, IPointerClickHandler
         // jangan bisa klik selama telpon masih berdering (nunggu diangkat)
         if (PhoneCallUI.Instance != null && PhoneCallUI.Instance.BlocksDialogue)
             return;
+        // jangan bisa klik selama gameplay RPG jalan / transisinya
+        if (RPGBridge.Instance != null && RPGBridge.Instance.BlocksDialogue)
+            return;
 
         if (isTyping)
         {
@@ -92,6 +96,22 @@ public class DialogueManager : MonoBehaviour, IPointerClickHandler
 #endif
             startinspection(doc);
             return;
+        }
+
+        // pindah ke gameplay RPG (scene additive), lanjut lagi lewat ResumeFromRPG()
+        if (pendingRpg != null)
+        {
+            string scene = pendingRpg;
+            pendingRpg = null;
+            if (RPGBridge.Instance == null)
+            {
+                Debug.LogWarning("[DialogueManager] Tag #rpg: " + scene + " ditemukan tapi tidak ada RPGBridge di scene. Cerita lanjut.");
+            }
+            else
+            {
+                RPGBridge.Instance.Enter(scene, this);
+                return;
+            }
         }
 
         // zoom out
@@ -166,12 +186,18 @@ public class DialogueManager : MonoBehaviour, IPointerClickHandler
                     break;
                 case "complete": pendingComplete = true;
                     break;
+                case "rpg":      pendingRpg = value;
+                    break;
                 case "prof": Professor.setexpression(value);
                     break;
                 default:
                   //PhoneCallUI
 
                     if (PhoneCallUI.Instance != null && PhoneCallUI.Instance.handletag(key, value))
+                        break;
+
+                    // cermin
+                    if (MirrorView.instance != null && MirrorView.instance.handletag(key, value))
                         break;
 
                     //  BackgroundManager
@@ -269,6 +295,27 @@ public class DialogueManager : MonoBehaviour, IPointerClickHandler
         nextline(); // after this the game continue like usual
     }
 
+    // ===== dipanggil RPGBridge =====
+
+    // RPG selesai -> lanjut ke baris Ink berikutnya
+    public void ResumeFromRPG()
+    {
+        nextline();
+    }
+
+    // hasil gameplay -> variabel Ink (harus sudah ada "VAR nama = ..." di file .ink)
+    public void SetInkVariable(string name, object value)
+    {
+        try
+        {
+            story.variablesState[name] = value;
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("[DialogueManager] Variabel Ink '" + name + "' gagal di-set (sudah ada VAR " + name + " di Ink?): " + e.Message);
+        }
+    }
+
     bool inkflag(string name)
     {
         object v = story.variablesState[name]; 
@@ -349,6 +396,9 @@ public class DialogueManager : MonoBehaviour, IPointerClickHandler
             yield return null;
         // tunggu telpon diangkat dulu (nada sambung + bunyi klik), baru teks diketik
         while (PhoneCallUI.Instance != null && PhoneCallUI.Instance.BlocksDialogue)
+            yield return null;
+        // tunggu fade balik dari RPG selesai
+        while (RPGBridge.Instance != null && RPGBridge.Instance.BlocksDialogue)
             yield return null;
 
         DialogueText.ForceMeshUpdate();

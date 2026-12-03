@@ -72,7 +72,7 @@ Professor : Of course you are..
 Professor : Either way, its almost midnight. Just bring that mirror home and bring it to me tommorrow
 MC : Noted. I will bring it to your office tommorrow, prof.
 Professor : Please do 
-MC : But i swear professor, this mirror is so old. I feel like theres some  historical value on this, maybe someone from history department can take a look at-
+MC : But i swear professor, this mirror is so old. I feel like theres some  historical value on this, maybe someone from history department can take a look at-- 
 
 MC : Thats not me #call: glitch
 Professor : What? what did you say? 
@@ -82,6 +82,17 @@ Professor : MC, MC!!?? ANSWER ME--!!
 
 Narratioon : In the empty shop, a phone lay face up on the dusty floor #call: lost
 Narration : There was noone left to pick it up
+
+#bg_black : MC_bedroom
+MC  : God… my head..
+MC  : This isn't the shop. Where am I?
+MC  : Silk sheets. A canopy bed..? Did someone important find me and bring me to their mansion?
+MC  : Wait. The mirror. I was holding it when—
+MC  : It's gone.
+MC  : ...I need to find it. It's the only thing that connects this place to the shop. #rpg
+
+
+
 
 
 
