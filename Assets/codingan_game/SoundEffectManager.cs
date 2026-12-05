@@ -8,7 +8,7 @@ public class SoundEffectManager : MonoBehaviour
     private static AudioSource audioSource;
     private static AudioSoundEffectManager library;
 
-    [SerializeField] private Slider sfxSlider;  
+    [SerializeField] private Slider sfxSlider;
 
     private void Awake()
     {
@@ -17,6 +17,12 @@ public class SoundEffectManager : MonoBehaviour
             instance = this;
             audioSource = GetComponent<AudioSource>();
             library = GetComponent<AudioSoundEffectManager>();
+
+            if (audioSource == null)
+                Debug.LogError("SoundEffectManager: no AudioSource on " + gameObject.name);
+            if (library == null)
+                Debug.LogError("SoundEffectManager: no AudioSoundEffectManager on " + gameObject.name);
+
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -35,15 +41,30 @@ public class SoundEffectManager : MonoBehaviour
 
     public static void Play(string soundName)
     {
-        AudioClip audioClip = library.GetRandomClip(soundName);
-        if (audioClip != null)
+        if (instance == null || audioSource == null || library == null)
         {
-            audioSource.PlayOneShot(audioClip);
+            Debug.LogWarning("SoundEffectManager: not set up in this scene, can't play '" + soundName + "'");
+
+
+            return;
         }
+
+        AudioClip audioClip = library.GetRandomClip(soundName);
+        if (audioClip == null)
+        {
+            Debug.LogWarning("SoundEffectManager: no clip found for '" + soundName + "'. Check the name in AudioSoundEffectManager.");
+
+            return;
+        }
+
+        audioSource.PlayOneShot(audioClip);
     }
 
     public static void SetVolume(float volume)
     {
-        audioSource.volume = volume;
+        if (audioSource != null)
+        {
+            audioSource.volume = volume;
+        }
     }
 }

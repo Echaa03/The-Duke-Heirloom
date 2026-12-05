@@ -13,23 +13,31 @@ public class AudioSoundEffectManager : MonoBehaviour
 
     private void InitializeDictionary()
     {
-        soundDictionary = new Dictionary<string, List<AudioClip>>();
+        
+        soundDictionary = new Dictionary<string, List<AudioClip>>(System.StringComparer.OrdinalIgnoreCase);
+        if (soundEffects == null) return;
+
         foreach (SoundEffect effect in soundEffects)
         {
-            soundDictionary[effect.name] = effect.audioClips;
+            if (string.IsNullOrWhiteSpace(effect.name)) 
+                continue;
+
+            soundDictionary[effect.name.Trim()] = effect.audioClips; 
         }
     }
 
     public AudioClip GetRandomClip(string name)
     {
-        if (soundDictionary.TryGetValue(name, out List<AudioClip> audioClips)
+        if (soundDictionary == null || string.IsNullOrWhiteSpace(name)) return null;
+
+        if (soundDictionary.TryGetValue(name.Trim(), out List<AudioClip> audioClips)
             && audioClips != null && audioClips.Count > 0)
         {
             return audioClips[Random.Range(0, audioClips.Count)];
         }
         return null;
     }
-}   
+}
 
 [System.Serializable]
 public struct SoundEffect

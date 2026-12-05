@@ -11,6 +11,12 @@ public class PLayer_movement : MonoBehaviour
 
     private Animator anim;
 
+    [Header("Footsteps")]
+    // Must match the Name in AudioSoundEffectManager exactly
+    private const string FootstepSound = "Walking animation";
+    [SerializeField] private float stepInterval = 0.4f;         // seconds between steps
+    private float stepTimer;
+
     bool Frozen => Locked || RPGTextbox.IsOpen;
 
     void Start()
@@ -28,9 +34,29 @@ public class PLayer_movement : MonoBehaviour
 
     void Update()
     {
-        if(anim != null)
+        bool isWalking = !Frozen && moveinput.sqrMagnitude > 0.01f;
+
+        if (anim != null)
         {
-            anim.SetBool("isWalking", !Frozen && moveinput.sqrMagnitude > 0.01f);
+            anim.SetBool("isWalking", isWalking);
+        }
+
+        HandleFootsteps(isWalking);
+    }
+
+    void HandleFootsteps(bool isWalking)
+    {
+        if (!isWalking)
+        {
+            stepTimer = 0f; // first step plays right away when walking starts
+            return;
+        }
+
+        stepTimer -= Time.deltaTime;
+        if (stepTimer <= 0f)
+        {
+            SoundEffectManager.Play(FootstepSound);
+            stepTimer = stepInterval;
         }
     }
 

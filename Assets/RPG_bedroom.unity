@@ -933,6 +933,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   movespeed: 5
+  stepInterval: 0.4
 --- !u!114 &518958604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2407,6 +2408,7 @@ GameObject:
   - component: {fileID: 1586356947}
   - component: {fileID: 1586356946}
   - component: {fileID: 1586356945}
+  - component: {fileID: 1586356948}
   m_Layer: 0
   m_Name: SoundEffectManager
   m_TagString: Untagged
@@ -2426,6 +2428,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff8349045c990fe4dbc9adbd70603353, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  soundEffects:
+  - name: Walking animation
+    audioClips:
+    - {fileID: 8300000, guid: 9f898bd39e66241488b2b15599ddeb4c, type: 3}
+    - {fileID: 8300000, guid: b3cd9b14fad9cb649aa812d7074ae888, type: 3}
+    - {fileID: 8300000, guid: 24874b40530bc724095bc10f6f67cb0a, type: 3}
 --- !u!82 &1586356946
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2438,7 +2446,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -2538,6 +2546,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1586356948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586356944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c86eab348cb97364e862bbcd1c8a4d4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  sfxSlider: {fileID: 0}
 --- !u!1 &1618211841
 GameObject:
   m_ObjectHideFlags: 0
