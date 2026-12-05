@@ -29,7 +29,7 @@ public class AudioSoundEffectManager : MonoBehaviour
         }
         return null;
     }
-}   // ← class closed here
+}   
 
 [System.Serializable]
 public struct SoundEffect

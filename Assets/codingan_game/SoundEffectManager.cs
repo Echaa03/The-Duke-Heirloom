@@ -8,7 +8,7 @@ public class SoundEffectManager : MonoBehaviour
     private static AudioSource audioSource;
     private static AudioSoundEffectManager library;
 
-    [SerializeField] private Slider sfxSlider;   // not static → shows in Inspector
+    [SerializeField] private Slider sfxSlider;  
 
     private void Awake()
     {
