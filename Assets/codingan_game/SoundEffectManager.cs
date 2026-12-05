@@ -20,6 +20,7 @@ public class SoundEffectManager : MonoBehaviour
 
             if (audioSource == null)
                 Debug.LogError("SoundEffectManager: no AudioSource on " + gameObject.name);
+
             if (library == null)
                 Debug.LogError("SoundEffectManager: no AudioSoundEffectManager on " + gameObject.name);
 
@@ -43,7 +44,7 @@ public class SoundEffectManager : MonoBehaviour
     {
         if (instance == null || audioSource == null || library == null)
         {
-            Debug.LogWarning("SoundEffectManager: not set up in this scene, can't play '" + soundName + "'");
+            Debug.LogWarning("the sound is not set up in this scene, can't play '" + soundName + "'");
 
 
             return;
@@ -52,7 +53,7 @@ public class SoundEffectManager : MonoBehaviour
         AudioClip audioClip = library.GetRandomClip(soundName);
         if (audioClip == null)
         {
-            Debug.LogWarning("SoundEffectManager: no clip found for '" + soundName + "'. Check the name in AudioSoundEffectManager.");
+            Debug.LogWarning("no clip found for '" + soundName + "'. Check the name in AudioSoundEffectManager.");
 
             return;
         }
