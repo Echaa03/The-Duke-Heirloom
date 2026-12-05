@@ -316,6 +316,13 @@ public class DialogueManager : MonoBehaviour, IPointerClickHandler
         }
     }
 
+    // baca variabel Ink (null kalau nggak ada)
+    public object GetInkVariable(string name)
+    {
+        try { return story != null ? story.variablesState[name] : null; }
+        catch { return null; }
+    }
+
     bool inkflag(string name)
     {
         object v = story.variablesState[name]; 

@@ -78,6 +78,13 @@ public class RPGBridge : MonoBehaviour
         Instance.dialogue.SetInkVariable(name, value);
     }
 
+    // Baca variabel Ink dari scene RPG (null kalau scene dialogue nggak ada / variabel nggak ada)
+    public static object GetInkVariable(string name)
+    {
+        if (Instance == null || Instance.dialogue == null) return null;
+        return Instance.dialogue.GetInkVariable(name);
+    }
+
     // ================= dipanggil dari DialogueManager =================
 
     public void Enter(string sceneName, DialogueManager from)
